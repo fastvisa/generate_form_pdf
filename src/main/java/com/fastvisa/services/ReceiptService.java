@@ -56,6 +56,7 @@ public class ReceiptService {
 
       case "Receipt":
         context.setVariable("receiptEntry", receipt);
+        context.setVariable("receiptCss", receiptCss());
         html = templateEngine.process("receipt", context);
         HtmlConverter.convertToPdf(html, file);
         break;
@@ -111,6 +112,12 @@ public class ReceiptService {
       }
     }
     return fontProvider;
+  }
+
+  String receiptCss() throws IOException {
+    try (InputStream in = ReceiptService.class.getResourceAsStream("/static/receipt.css")) {
+      return in == null ? "" : new String(readAll(in), StandardCharsets.UTF_8);
+    }
   }
 
   String logoDataUri() throws IOException {

@@ -9,7 +9,8 @@
   <!-- <link th:href="@{/static/receipt.css}" type="text/css" rel="stylesheet"/> -->
   <!-- <link href="../static/receipt.css" type="text/css" rel="stylesheet"/> -->
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="src/main/resources/static/receipt.css" type="text/css" rel="stylesheet"/>
+  <!-- receipt.css is inlined by ReceiptService (a relative file path is not resolvable from the classpath) -->
+  <style type="text/css" th:utext="${receiptCss}"></style>
   <style type="text/css">
     body {
       font-family: "Open Sans", sans-serif;
@@ -40,6 +41,14 @@
       width: 50%;
       white-space: normal;
       overflow-wrap: anywhere;
+    }
+    .header-layout td, .table-bordered td {
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+    }
+    .table-bordered {
+      table-layout: fixed;
+      width: 100%;
     }
     .bottom {
       position: absolute;
@@ -82,16 +91,16 @@
       <h5><b><span th:text="${receiptEntry.form_data.organization_name}"></span></b></h5>
       <h5><b><span th:text="${receiptEntry.form_data.organization_address}"></span></b></h5>
     </div>
-    <div class="row">
-      <div class="half p-3" th:if="${receiptEntry.form_data.item.user_name != 'null'}">
-        <br><br><br><br>
+    <table class="header-layout" style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 1rem;">
+    <tr>
+      <td style="width: 50%; vertical-align: bottom; padding: 1rem; text-align: left;" th:if="${receiptEntry.form_data.item.user_name != 'null'}">
         <span th:if="${receiptEntry.form_data.item.type == 'Invoice'}"><h6><b>BILL TO</b></h6></span>
         <span th:unless="${receiptEntry.form_data.item.type == 'Invoice'}"><h6><b>PAID BY</b></h6></span>
         <h6><span th:text="${receiptEntry.form_data.item.user_name}"></span></h6>
         <h6><span th:text="${receiptEntry.form_data.item.user_address}"></span></h6>
-      </div>
-      <div class="half p-3" th:unless="${receiptEntry.form_data.item.user_name != 'null'}"></div>
-      <div class="half p-3">
+      </td>
+      <td style="width: 50%; padding: 1rem;" th:unless="${receiptEntry.form_data.item.user_name != 'null'}"></td>
+      <td style="width: 50%; vertical-align: bottom; padding: 1rem;">
         <table class="table table-sm table-borderless vertical receipt-summary-table">
           <tbody>
             <tr>
@@ -124,17 +133,18 @@
             </tr>
           </tbody>
         </table>
-      </div>
-    </div>
+      </td>
+    </tr>
+    </table>
 
     <div class="table-responsive">
       <table class="table table-bordered">
         <thead class="thead-light">
           <tr class="text-left">
-            <th scope="col">Date</th>
-            <th scope="col">Item name</th>
-            <th scope="col">Type</th>
-            <th scope="col">Amount</th>
+            <th scope="col" style="width: 15%;">Date</th>
+            <th scope="col" style="width: 40%;">Item name</th>
+            <th scope="col" style="width: 30%;">Type</th>
+            <th scope="col" style="width: 15%;">Amount</th>
           </tr>
         </thead>
         <tbody>
